@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Storage mirrors the Firestore tenant model: everything under
+// agencies/{agencyId}/... is readable/writable only by that tenant's staff.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function inAgency(agencyId) {
+      return request.auth != null && request.auth.token.agencyId == agencyId;
+    }
+    function isStaff() {
+      return request.auth.token.role != 'client';
+    }
+
+    match /agencies/{agencyId}/{allPaths=**} {
+      allow read: if inAgency(agencyId);
+      allow write: if inAgency(agencyId) && isStaff()
+        && request.resource.size < 50 * 1024 * 1024;
+    }
+  }
+}

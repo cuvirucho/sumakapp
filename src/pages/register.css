@@ -1,0 +1,27 @@
+.register__color-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.register__color-row input[type='color'] {
+  width: 48px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.register__color-row code {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.register__footer {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.register__footer a {
+  color: var(--brand-500);
+  font-weight: 600;
+}

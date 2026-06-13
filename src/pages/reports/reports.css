@@ -1,0 +1,86 @@
+.report {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--sp-6);
+  max-width: 800px;
+}
+.report__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  border-bottom: 2px solid var(--brand-600);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+.report__logo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.report__title {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+.report__sub {
+  color: var(--text-muted);
+}
+.report__section {
+  margin-bottom: var(--sp-5);
+}
+.report__section h3 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  margin-bottom: var(--sp-3);
+  border-left: 3px solid var(--brand-600);
+  padding-left: var(--sp-2);
+}
+.report__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-3);
+}
+.report__metric {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+}
+.report__metric b {
+  display: block;
+  font-size: var(--fs-xl);
+}
+.report__metric span {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.report__delta-pos { color: var(--success); }
+.report__delta-neg { color: var(--danger); }
+.report ul {
+  margin: 0;
+  padding-left: var(--sp-5);
+}
+
+/* Print: show only the report, full width, no app chrome. */
+@media print {
+  .sidebar,
+  .topbar,
+  .no-print {
+    display: none !important;
+  }
+  .shell,
+  .shell--collapsed {
+    display: block !important;
+  }
+  .main__content {
+    overflow: visible !important;
+  }
+  .report {
+    border: none;
+    max-width: none;
+    padding: 0;
+  }
+  body {
+    background: #fff;
+  }
+}

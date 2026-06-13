@@ -1,0 +1,205 @@
+.clients__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  margin-bottom: var(--sp-5);
+}
+.clients__search {
+  flex: 1;
+  min-width: 220px;
+}
+.clients__filters {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.clients__filters select {
+  height: 38px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.clients__grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.client-card {
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.client-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.client-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.client-card__name {
+  font-weight: 700;
+}
+.client-card__company {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.client-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.client-card__badges {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+/* Profile */
+.profile__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  flex-wrap: wrap;
+}
+.profile__titles {
+  flex: 1;
+  min-width: 200px;
+}
+.profile__name {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+.profile__company {
+  color: var(--text-muted);
+}
+.profile__actions {
+  display: flex;
+  gap: var(--sp-2);
+}
+.tab-section {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.info-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.info-row--full {
+  grid-column: 1 / -1;
+}
+.info-row__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--brand-50, rgba(99, 102, 241, 0.12));
+  font-size: 18px;
+}
+.info-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.info-row__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.info-row__value {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-word;
+}
+@media (max-width: 560px) {
+  .info-card {
+    grid-template-columns: 1fr;
+  }
+}
+.socials-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.socials-view__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+.socials-view__row:last-child {
+  border-bottom: none;
+}
+.socials-view dt {
+  flex: none;
+  width: 120px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.socials-view dd {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  word-break: break-word;
+}
+.socials-view dd a {
+  color: var(--brand, #6366f1);
+  text-decoration: none;
+}
+.socials-view dd a:hover {
+  text-decoration: underline;
+}
+.brand-view__text {
+  white-space: pre-wrap;
+  color: var(--text);
+}
+.palette {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.palette__swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}

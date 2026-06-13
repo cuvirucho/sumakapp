@@ -1,0 +1,38 @@
+.team-list {
+  display: flex;
+  flex-direction: column;
+}
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+.team-row:last-child {
+  border-bottom: none;
+}
+.team-row__meta {
+  flex: 1;
+  min-width: 0;
+}
+.team-row__name {
+  font-weight: 600;
+}
+.team-row__email {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.settings-section {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.notice {
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid var(--brand-500);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+  font-size: var(--fs-sm);
+}

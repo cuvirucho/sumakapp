@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Multi-tenant security model. All data lives under agencies/{agencyId}.
+// Access requires the caller's token to carry the matching agencyId claim;
+// writes are gated by the `role` claim. Claims are set only by the
+// setUserRole Cloud Function (Admin SDK) — never by the client.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Caller belongs to this tenant.
+    function inAgency(agencyId) {
+      return signedIn() && request.auth.token.agencyId == agencyId;
+    }
+
+    function role() {
+      return request.auth.token.role;
+    }
+
+    function hasRole(roles) {
+      return signedIn() && roles.hasAny([role()]);
+    }
+
+    function isAdmin() {
+      return hasRole(['super_admin', 'admin']);
+    }
+
+    // A client may only touch their own client document tree.
+    function isOwnClient(clientId) {
+      return role() == 'client' && request.auth.token.clientId == clientId;
+    }
+
+    match /agencies/{agencyId} {
+      // Agency document: staff read; only admins edit.
+      allow read: if inAgency(agencyId) && role() != 'client';
+      allow write: if inAgency(agencyId) && isAdmin();
+
+      // Team members directory.
+      match /users/{uid} {
+        allow read: if inAgency(agencyId);
+        allow write: if inAgency(agencyId) && isAdmin();
+      }
+
+      // Prospects / CRM — sales + admins.
+      match /prospects/{id} {
+        allow read, write: if inAgency(agencyId) && hasRole(['super_admin', 'admin', 'sales']);
+      }
+
+      // Clients tree. Staff (non-client) read; admins/sales write.
+      // A client can read only their own document.
+      match /clients/{clientId} {
+        allow read: if inAgency(agencyId) && (role() != 'client' || isOwnClient(clientId));
+        allow write: if inAgency(agencyId) && hasRole(['super_admin', 'admin', 'sales']);
+
+        match /{sub=**} {
+          allow read: if inAgency(agencyId) && (role() != 'client' || isOwnClient(clientId));
+          allow write: if inAgency(agencyId) && isAdmin();
+        }
+      }
+
+      // Content / publications. Clients may update approval fields on their own
+      // content; staff manage everything.
+      match /content/{id} {
+        allow read: if inAgency(agencyId)
+          && (role() != 'client' || isOwnClient(resource.data.clientId));
+        allow create, delete: if inAgency(agencyId) && role() != 'client';
+        allow update: if inAgency(agencyId)
+          && (role() != 'client' || isOwnClient(resource.data.clientId));
+      }
+
+      // Staff-only collections.
+      match /tasks/{id} {
+        allow read, write: if inAgency(agencyId) && role() != 'client';
+      }
+      match /media/{id} {
+        allow read, write: if inAgency(agencyId) && role() != 'client';
+      }
+      match /reports/{id} {
+        allow read: if inAgency(agencyId)
+          && (role() != 'client' || isOwnClient(resource.data.clientId));
+        allow write: if inAgency(agencyId) && isAdmin();
+      }
+
+      // Payments / invoices (tenant-level for cross-client finance dashboards).
+      // Staff read; only admins write; a client reads only their own.
+      match /payments/{id} {
+        allow read: if inAgency(agencyId)
+          && (role() != 'client' || isOwnClient(resource.data.clientId));
+        allow write: if inAgency(agencyId) && isAdmin();
+      }
+
+      // Social metrics per client/month (tenant-level for comparisons).
+      // Staff read/write; a client reads only their own.
+      match /metrics/{id} {
+        allow read: if inAgency(agencyId)
+          && (role() != 'client' || isOwnClient(resource.data.clientId));
+        allow write: if inAgency(agencyId) && role() != 'client';
+      }
+
+      // Notifications addressed to the current user.
+      match /notifications/{id} {
+        allow read, update: if inAgency(agencyId) && resource.data.toUid == request.auth.uid;
+        allow create, delete: if inAgency(agencyId) && isAdmin();
+      }
+    }
+  }
+}

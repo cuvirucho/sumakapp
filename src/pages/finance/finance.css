@@ -1,0 +1,45 @@
+.ftable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.ftable th,
+.ftable td {
+  text-align: left;
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+.ftable th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ftable tbody tr:hover {
+  background: var(--surface-2);
+}
+.ftable td.num,
+.ftable th.num {
+  text-align: right;
+}
+.finance-section {
+  margin-bottom: var(--sp-6);
+}
+.finance-section__title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  margin-bottom: var(--sp-3);
+}
+.inline-num {
+  width: 110px;
+  height: 32px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: right;
+}
+.margin-pos { color: var(--success); font-weight: 600; }
+.margin-neg { color: var(--danger); font-weight: 600; }
