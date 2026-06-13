@@ -19,6 +19,7 @@ dist-ssr
 
 # Firebase
 .firebase
+.firebaserc
 firebase-debug.log
 functions/node_modules
 
